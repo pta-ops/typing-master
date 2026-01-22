@@ -11,14 +11,9 @@ export interface TypingStats {
 }
 
 export function useTypingGame() {
-  const [targetText, setTargetText] = useState("")
+  const [targetText, setTargetText] = useState(() => getRandomText(1))
   const [typedText, setTypedText] = useState("")
   const [stats, setStats] = useState<TypingStats>({ correct: 0, errors: 0, level: 1 })
-
-  // Initialize with random text
-  useEffect(() => {
-    setTargetText(getRandomText(1))
-  }, [])
 
   // Get the current character to type
   const currentKey = targetText[typedText.length] || ""
